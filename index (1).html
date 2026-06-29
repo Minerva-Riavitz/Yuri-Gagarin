@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuri Gagarin · Vostok 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d14; --bg-panel:#11151f; --line:#232a3a;
+    --ink:#e9edf5; --ink-dim:#8b95ab;
+    --red:#c4332b; --gold:#d4a13d; --blue:#4f7cdb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Oswald',sans-serif;line-height:1.6;overflow-x:hidden;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;}
+
+  .stars{position:fixed;inset:0;z-index:-1;background:var(--bg);}
+  .stars::before,.stars::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(1px 1px at 20px 30px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 120px 80px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 200px 150px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 300px 50px,#fff 100%,transparent),
+      radial-gradient(2px 2px at 400px 200px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 500px 100px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 600px 250px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 700px 30px,#fff 100%,transparent),
+      radial-gradient(2px 2px at 50px 350px,#fff 100%,transparent),
+      radial-gradient(1px 1px at 850px 180px,#fff 100%,transparent);
+    background-repeat:repeat;background-size:900px 450px;opacity:.5;
+  }
+  .stars::after{background-size:1300px 650px;opacity:.3;transform:translateY(40px);}
+
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:rgba(10,13,20,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;}
+  nav .logo{font-family:'Bebas Neue',sans-serif;letter-spacing:.08em;font-size:1.1rem;color:var(--gold);}
+  nav .links{display:flex;gap:18px;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;}
+  nav a{color:var(--ink-dim);text-decoration:none;transition:color .2s;}
+  nav a:hover{color:var(--ink);}
+  @media (max-width:720px){nav .links{display:none;}}
+
+  /* HERO */
+  .hero{position:relative;padding:0;border-bottom:1px solid var(--line);overflow:hidden;}
+  .hero-bg{
+    position:relative;min-height:480px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    padding:80px 24px 64px;
+    background:radial-gradient(ellipse 700px 400px at 50% 30%, rgba(79,124,219,.18), transparent 70%);
+  }
+  .orbit-anim{width:88px;height:88px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:26px;position:relative;}
+  .orbit-anim::before{content:"";position:absolute;inset:-22px;border:1px dashed rgba(212,161,61,.4);border-radius:50%;}
+  .orbit-dot{width:7px;height:7px;border-radius:50%;background:var(--red);position:absolute;top:-1px;left:50%;transform:translateX(-50%);animation:spin 6s linear infinite;}
+  @keyframes spin{ from{ transform: rotate(0deg) translateX(53px) rotate(0deg);} to{ transform: rotate(360deg) translateX(53px) rotate(-360deg);} }
+  .orbit-anim svg{ width:34px; height:34px; color:var(--gold);}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.18em;color:var(--red);text-transform:uppercase;margin-bottom:16px;}
+  .eyebrow::before{content:"● ";}
+  h1.title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;letter-spacing:.02em;margin-bottom:10px;}
+  .subtitle{color:var(--ink-dim);font-size:1.05rem;max-width:560px;margin:0 auto 30px;}
+  .cta-emphasis{
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--gold);color:#15110a;border:none;padding:14px 28px;border-radius:2px;cursor:pointer;
+    text-decoration:none;display:inline-block;font-weight:700;transition:transform .15s, box-shadow .15s;
+  }
+  .cta-emphasis:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(212,161,61,.25); }
+
+  /* PROPUESTA DE VALOR */
+  section{padding:60px 0;border-bottom:1px solid var(--line);}
+  section.alt{background:var(--bg-panel);}
+  .section-label{text-align:center;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.03em;margin-bottom:36px;}
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  @media (max-width:720px){.value-grid{grid-template-columns:1fr;}}
+  .value-item{text-align:center;}
+  .value-icon{
+    width:54px;height:54px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--gold);
+  }
+  .value-icon svg{width:24px;height:24px;}
+  .value-item h3{font-family:'Oswald';font-weight:600;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);margin-bottom:6px;}
+  .value-item p{color:var(--ink-dim);font-size:.88rem;max-width:240px;margin:0 auto;}
+
+  /* GALERÍA */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:720px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  .g-item{background:var(--bg);padding:26px 18px;text-align:center;}
+  .g-icon{width:42px;height:42px;margin:0 auto 12px;color:var(--blue);}
+  .g-item.red .g-icon{color:var(--red);}
+  .g-item h4{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .g-item p{font-size:.82rem;color:var(--ink-dim);max-width:none;margin:0;}
+
+  /* CONTENT (detailed rubric sections) */
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;}
+  .section-num{font-family:'JetBrains Mono';color:var(--red);font-size:.85rem;}
+  h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:.02em;}
+  .section-q{font-family:'JetBrains Mono';font-size:.76rem;color:var(--ink-dim);margin-bottom:26px;max-width:680px;}
+  h3.sub{font-family:'Oswald';font-weight:600;font-size:1.1rem;color:var(--gold);margin-bottom:8px;}
+  p{color:#c7cde0;max-width:680px;margin-bottom:14px;}
+  .lead{font-size:1.05rem;color:var(--ink);}
+
+  .timeline{position:relative;padding-left:26px;border-left:2px solid var(--line);margin-top:10px;}
+  .tl-item{position:relative;margin-bottom:28px;}
+  .tl-item:last-child{margin-bottom:0;}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--red);}
+  .tl-date{font-family:'JetBrains Mono';color:var(--gold);font-size:.78rem;}
+  .tl-item h4{margin:4px 0 6px;font-family:'Oswald';font-weight:600;color:var(--ink);font-size:1rem;}
+
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 26px;}
+  .spec{background:var(--bg);padding:16px 18px;}
+  .spec .lab{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px;}
+  .spec .val{font-size:1rem;color:var(--ink);font-weight:500;}
+
+  .module-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px;}
+  .card{background:var(--bg-panel);border:1px solid var(--line);border-left:3px solid var(--blue);padding:20px;border-radius:2px;}
+  .card.red{border-left-color:var(--red);}
+  .card .tag{font-family:'JetBrains Mono';font-size:.66rem;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:block;}
+  section .card p{max-width:none;margin-bottom:0;}
+
+  blockquote{border-left:3px solid var(--gold);padding:6px 0 6px 20px;margin:22px 0;font-style:italic;font-size:1.2rem;color:var(--ink);}
+  blockquote span{display:block;font-family:'JetBrains Mono';font-style:normal;font-size:.68rem;color:var(--ink-dim);margin-top:6px;text-transform:uppercase;}
+
+  .source-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:22px 0;}
+  .source-head{background:rgba(212,161,61,.08);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+  .source-head .tag{font-family:'JetBrains Mono';font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);}
+  .source-head .src{font-family:'JetBrains Mono';font-size:.62rem;color:var(--ink-dim);}
+  .source-body{padding:22px 20px;}
+  .source-quote{font-style:italic;font-size:1.25rem;color:var(--ink);max-width:none;margin-bottom:0;}
+  .source-explain{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px;}
+  .source-explain .lab{font-family:'JetBrains Mono';font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px;}
+  .source-explain p{margin:0;max-width:none;}
+
+  .alert-box{background:rgba(196,51,43,.08);border:1px solid rgba(196,51,43,.35);padding:18px 20px;border-radius:3px;margin-top:8px;}
+  .alert-box .tag{color:var(--red);font-family:'JetBrains Mono';font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:block;}
+  .alert-box p{max-width:none;margin:0;}
+
+  /* REGISTRO Y CIERRE -> reflexión */
+  .closing-box{
+    max-width:540px;margin:0 auto;background:var(--bg-panel);border:1px solid var(--line);
+    border-radius:4px;padding:34px 30px;
+  }
+  .closing-box .section-q{text-align:center;margin:0 auto 22px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-family:'JetBrains Mono';font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:6px;}
+  .field input, .field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    padding:11px 13px;border-radius:2px;font-family:'Oswald';font-size:.95rem;resize:vertical;
+  }
+  .field input:focus, .field textarea:focus{outline:1px solid var(--gold);}
+  .closing-cta{
+    width:100%;margin-top:6px;font-family:'JetBrains Mono';font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--red);color:var(--ink);border:none;padding:13px;border-radius:2px;cursor:pointer;font-weight:700;
+    transition:background .2s;
+  }
+  .closing-cta:hover{background:#a52a23;}
+  .closing-msg{margin-top:14px;text-align:center;font-family:'JetBrains Mono';font-size:.78rem;color:var(--gold);display:none;}
+
+  /* FOOTER */
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;padding:30px 24px;flex-wrap:wrap;gap:12px;}
+  footer p{margin:0;color:var(--ink-dim);font-size:.8rem;font-family:'JetBrains Mono';max-width:none;}
+  .social-icons{display:flex;gap:10px;}
+  .social-icons span{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-dim);font-size:.7rem;}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">ВОСТОК · GAGARIN</div>
+    <div class="links">
+      <a href="#contexto">Contexto</a>
+      <a href="#proceso">El hecho</a>
+      <a href="#fuente">Fuente</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#presente">Presente</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="hero">
+  <div class="hero-bg">
+    <div class="orbit-anim">
+      <div class="orbit-dot"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </div>
+    <div class="eyebrow">12 de abril de 1961 · Cosmódromo de Baikonur</div>
+    <h1 class="title">YURI GAGARIN</h1>
+    <p class="subtitle">El primer ser humano en viajar al espacio exterior, a bordo de la nave Vostok 1, en plena Guerra Fría entre Estados Unidos y la Unión Soviética.</p>
+    <a href="#contexto" class="cta-emphasis">Conocé la misión ↓</a>
+  </div>
+</header>
+
+<!-- PROPUESTA DE VALOR -->
+<section>
+  <div class="wrap">
+    <div class="value-grid">
+      <div class="value-item">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>Contexto histórico</h3>
+        <p>Guerra Fría: por qué el espacio importaba en 1961</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="8"/><circle cx="12" cy="9" r="2"/></svg></div>
+        <h3>La misión Vostok 1</h3>
+        <p>Quién fue Gagarin y cómo se desarrolló el vuelo</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6M21 7h-6"/></svg></div>
+        <h3>Impacto y legado</h3>
+        <p>Qué cambió después en el mundo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA DE DESARROLLO -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-label">Galería de la misión</div>
+    <div class="gallery-grid">
+      <div class="g-item">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7M15 14l2 7M12 15v6"/></svg></div>
+        <h4>"Sharik"</h4>
+        <p>Módulo de reentrada esférico de 2,3 m, donde viajaba Gagarin</p>
+      </div>
+      <div class="g-item">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2c2 3 3 7 3 10 0 4-1 8-3 10-2-2-3-6-3-10 0-3 1-7 3-10z"/><path d="M9 16l-3 5h3M15 16l3 5h-3"/></svg></div>
+        <h4>El cohete Vostok-K</h4>
+        <p>Lanzador de 3 etapas derivado del misil R-7 soviético</p>
+      </div>
+      <div class="g-item">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 19h16M6 19V9l6-6 6 6v10"/></svg></div>
+        <h4>Baikonur</h4>
+        <p>Cosmódromo en Kazajistán desde donde despegó la misión</p>
+      </div>
+      <div class="g-item red">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></div>
+        <h4>Giro de 8 G</h4>
+        <p>El fallo de separación que hizo girar violentamente la cápsula</p>
+      </div>
+      <div class="g-item">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2v12M12 14l-5 6h10l-5-6z"/><path d="M7 20h10"/></svg></div>
+        <h4>Eyección y descenso</h4>
+        <p>A 7 km de altura, Gagarin desciende en paracaídas por separado</p>
+      </div>
+      <div class="g-item">
+        <div class="g-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 15a4 4 0 100-8 4 4 0 000 8z"/><path d="M12 1v3M12 20v3M4.2 4.2l2 2M17.8 17.8l2 2M1 12h3M20 12h3M4.2 19.8l2-2M17.8 6.2l2-2"/></svg></div>
+        <h4>El legado</h4>
+        <p>Héroe de la Unión Soviética y símbolo de la era espacial</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. CONTEXTO -->
+<section id="contexto">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">01</span><h2>Contexto histórico</h2></div>
+    <p class="section-q">¿Qué estaba pasando en el mundo en ese momento? ¿Por qué importaba el espacio en ese contexto?</p>
+
+    <p class="lead">En 1961, el mundo estaba dividido en dos bloques enfrentados por la Guerra Fría: Estados Unidos, líder del bloque capitalista, y la Unión Soviética, líder del bloque comunista. Ambas potencias competían por demostrar su superioridad tecnológica, militar e ideológica en distintos terrenos, y uno de ellos fue el espacio.</p>
+
+    <p>Esta competencia, conocida como <strong>"carrera espacial"</strong>, se apoyó en cohetes balísticos heredados de la tecnología alemana de la Segunda Guerra Mundial (los misiles V2). En 1957, la URSS sorprendió al mundo al lanzar el <strong>Sputnik</strong>, el primer satélite artificial de la historia, lo que generó alarma en Estados Unidos y llevó a la creación de la NASA en 1958.</p>
+
+    <p>El espacio importaba porque cada logro científico funcionaba como una demostración de poder: si una potencia dominaba el espacio, también lo hacía —según la lógica de la época— de la tecnología militar y de su sistema político como modelo a seguir. Ser "los primeros" se convirtió en una batalla de propaganda tan importante como cualquier confrontación militar directa.</p>
+  </div>
+</section>
+
+<!-- 2. PROCESO -->
+<section id="proceso" class="alt">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">02</span><h2>El hecho o proceso</h2></div>
+    <p class="section-q">¿Qué ocurrió? ¿Quiénes participaron? ¿Cómo se desarrolló?</p>
+
+    <h3 class="sub">¿Quién era Gagarin?</h3>
+    <p>Yuri Alekséyevich Gagarin nació el 9 de marzo de 1934 en Klúshino, una aldea rusa, en una familia humilde de carpinteros. Su infancia estuvo marcada por la ocupación alemana durante la Segunda Guerra Mundial. Tras la guerra, se formó como obrero metalúrgico y descubrió su pasión por la aviación en un aeroclub, lo que lo llevó a convertirse en piloto de combate de las Fuerzas Aéreas Soviéticas.</p>
+
+    <h3 class="sub" style="margin-top:22px;">La selección</h3>
+    <p>En 1960, el programa espacial soviético, dirigido por el ingeniero <strong>Serguéi Koroliov</strong>, seleccionó a un grupo de pilotos jóvenes para entrenarse como cosmonautas. Gagarin fue elegido por su buen desempeño físico y psicológico, y también porque su estatura de 1,57 m era ideal para la reducida cabina de la nave. La URSS buscaba además un rostro carismático que representara al país ante el mundo.</p>
+
+    <h3 class="sub" style="margin-top:22px;">El vuelo de la Vostok 1</h3>
+    <p>El 12 de abril de 1961, Gagarin despegó desde el cosmódromo de Baikonur a bordo de la Vostok 1, impulsada por el cohete Vostok-K. Antes del lanzamiento pronunció la frase que quedaría en la historia:</p>
+    <blockquote>"¡Poyéjali!" (¡Vamos allá!)<span>Yuri Gagarin, instantes antes del despegue</span></blockquote>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">09:07 (hora de Moscú)</div>
+        <h4>Despegue</h4>
+        <p style="margin:0;">El cohete se eleva desde Baikonur, Kazajistán, impulsando la nave hacia la órbita terrestre baja.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">En órbita</div>
+        <h4>Una vuelta a la Tierra</h4>
+        <p style="margin:0;">La nave alcanza un apogeo de 327 km y un perigeo de 181 km, completando una órbita a unos 27.400 km/h.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Sobre África</div>
+        <h4>Fallo de separación</h4>
+        <p style="margin:0;">Al iniciar el descenso, el Módulo de Instrumentos no se separa correctamente y queda unido por un haz de cables, provocando un giro violento de hasta 8 G hasta que el calor de la reentrada los quema.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">~7 km de altitud</div>
+        <h4>Eyección y aterrizaje</h4>
+        <p style="margin:0;">Gagarin es expulsado en un asiento eyectable y desciende en paracaídas, aterrizando en un campo de la región de Sarátov.</p>
+      </div>
+    </div>
+
+    <h3 class="sub" style="margin-top:30px;">La nave: especificaciones técnicas</h3>
+    <p>La Vostok 3KA, diseñada por Koroliov, constaba de dos módulos:</p>
+    <div class="spec-grid mono">
+      <div class="spec"><div class="lab">Masa de lanzamiento</div><div class="val">4.725 kg</div></div>
+      <div class="spec"><div class="lab">Longitud total</div><div class="val">4,4 – 4,55 m</div></div>
+      <div class="spec"><div class="lab">Tripulación</div><div class="val">1 cosmonauta</div></div>
+      <div class="spec"><div class="lab">Cohete portador</div><div class="val">Vostok-K (8K72K)</div></div>
+    </div>
+    <div class="module-cards">
+      <div class="card">
+        <span class="tag">Módulo de reentrada · "Sharik"</span>
+        <p>Esfera de 2,3 m de diámetro (2.460 kg) que albergaba al cosmonauta y un escudo térmico de 837 kg. Se eligió una forma esférica porque la URSS no podía controlar dinámicamente la orientación de la cápsula durante la reentrada.</p>
+      </div>
+      <div class="card red">
+        <span class="tag">Módulo de instrumentos</span>
+        <p>Estructura bicónica (2.270 kg) con el soporte de vida, las baterías y el motor de retropropulsión usado para frenar la nave y salir de órbita.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px;">La nave estaba <strong>completamente automatizada desde tierra</strong>, ya que se temía que la ingravidez afectara la capacidad de reacción humana: los controles manuales estaban bloqueados bajo un código que Gagarin solo podía usar en caso de un fallo total de comunicación.</p>
+  </div>
+</section>
+
+<!-- 3. FUENTE -->
+<section id="fuente">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">03</span><h2>Una fuente histórica</h2></div>
+    <p class="section-q">Fuente primaria: titular de época. ¿Qué es y por qué se eligió?</p>
+
+    <div class="source-card">
+      <div class="source-head">
+        <span class="tag">Titular de prensa · 12 de abril de 1961</span>
+        <span class="src mono">Citado en "Más allá", de Stephen Walker</span>
+      </div>
+      <div class="source-body">
+        <p class="source-quote">"Los soviéticos llevan a un hombre al espacio. 'Aquí estamos durmiendo', dice el portavoz de la NASA."</p>
+        <div class="source-explain">
+          <div class="lab mono">¿Qué es esta fuente?</div>
+          <p>Es un titular de un periódico estadounidense publicado el mismo día del vuelo de Gagarin, que recoge la reacción improvisada de John "Shorty" Powers, vocero de la NASA, cuando un periodista lo despertó de madrugada para preguntarle por la noticia.</p>
+        </div>
+        <div class="source-explain">
+          <div class="lab mono">¿Por qué la elegimos?</div>
+          <p>Porque condensa, en una sola frase, el golpe que significó el logro soviético para Estados Unidos: mientras la URSS ya había puesto a un hombre en órbita, el principal vocero del programa espacial estadounidense ni siquiera estaba al tanto, literalmente "durmiendo". Es una fuente primaria de la reacción inmediata de uno de los protagonistas de la carrera espacial, y muestra cómo se vivía la Guerra Fría como una competencia de prestigio internacional.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. IMPACTO -->
+<section id="impacto" class="alt">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">04</span><h2>Impacto y consecuencias</h2></div>
+    <p class="section-q">¿Qué cambió después? ¿Cómo reaccionó el mundo? ¿Qué significó para la Guerra Fría?</p>
+
+    <p class="lead">El vuelo de Gagarin tuvo un fuerte impacto simbólico y político. La prensa internacional lo llegó a llamar "el nuevo Cristóbal Colón del espacio", mientras que en Estados Unidos la noticia generó nerviosismo en la comunidad científica y un golpe a su prestigio tecnológico.</p>
+
+    <p>Apenas un mes después, Estados Unidos puso en el espacio a su primer astronauta, Alan Shepard, en un vuelo más corto y suborbital, que no alcanzó para igualar el hito soviético. Pocas semanas más tarde, el presidente <strong>John F. Kennedy</strong> se presentó ante el Congreso y, reconociendo el atraso de su país, lanzó un nuevo objetivo: llevar a un estadounidense a la Luna antes de que terminara la década de 1960.</p>
+
+    <div class="module-cards">
+      <div class="card">
+        <span class="tag">Aceleración de la carrera espacial</span>
+        <p>El desafío de Kennedy disparó una inversión masiva en el Programa Apolo, que culminaría con la llegada del hombre a la Luna en 1969, revirtiendo la ventaja soviética inicial.</p>
+      </div>
+      <div class="card red">
+        <span class="tag">Propaganda y prestigio</span>
+        <p>Para la URSS, el vuelo fue una victoria propagandística enorme: demostraba ante el mundo (y ante su propia población) la superioridad del sistema soviético frente al capitalismo occidental.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:22px;">A largo plazo, la rivalidad espacial impulsó avances científicos en electrónica, telecomunicaciones y aeronáutica, pero también dejó tragedias, como las muertes de cosmonautas y astronautas en distintos accidentes, incluido el propio Gagarin en 1968, durante un vuelo de entrenamiento.</p>
+  </div>
+</section>
+
+<!-- 5. PRESENTE -->
+<section id="presente">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num mono">05</span><h2>Conexión con el presente</h2></div>
+    <p class="section-q">Reflexión: ¿qué tiene que ver este episodio con el mundo de hoy?</p>
+
+    <p class="lead">La rivalidad que llevó a Gagarin al espacio en 1961 terminó dando paso, años después, a la cooperación: en 1975 la misión Apolo-Soyuz unió por primera vez a naves estadounidenses y soviéticas, y hoy astronautas de distintos países —incluidos Estados Unidos y Rusia— conviven y trabajan juntos a bordo de la Estación Espacial Internacional.</p>
+
+    <p>Hoy, la "carrera espacial" tiene nuevos protagonistas: ya no son solo los estados los que compiten, sino también empresas privadas (como SpaceX o Blue Origin) y nuevas potencias como China o India, que persiguen objetivos similares a los de 1961 —el prestigio, el desarrollo tecnológico y, ahora también, el negocio—. El espacio sigue funcionando como un escenario donde se mide el poder de los países, aunque las reglas del juego cambiaron.</p>
+
+    <div class="alert-box">
+      <span class="tag">Para pensar en grupo</span>
+      <p>¿En qué se parece la actual competencia espacial entre países y empresas privadas a la rivalidad entre EE.UU. y la URSS en los años 60? ¿Sigue siendo una cuestión de prestigio nacional, o cambió completamente el motivo por el que se explora el espacio?</p>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRO Y CIERRE -> reflexión grupal -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-label">Compartí tu reflexión</div>
+    <div class="closing-box">
+      <p class="section-q" style="text-align:center;">Cerrá el trabajo dejando la reflexión grupal del punto 5</p>
+      <form id="reflexionForm" onsubmit="event.preventDefault(); document.getElementById('closingMsg').style.display='block'; this.reset();">
+        <div class="field">
+          <label for="nombre">Nombre del grupo</label>
+          <input id="nombre" type="text" placeholder="Ej: Grupo 3 - Tecnología e Historia" required>
+        </div>
+        <div class="field">
+          <label for="reflexion">Su reflexión</label>
+          <textarea id="reflexion" rows="3" placeholder="¿Qué tiene que ver este episodio con el mundo de hoy?" required></textarea>
+        </div>
+        <button type="submit" class="closing-cta">Guardar reflexión</button>
+        <p id="closingMsg" class="closing-msg">¡Reflexión guardada! Recuerden copiarla también en el documento de entrega.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Trabajo interdisciplinario de Tecnología e Historia — Yuri Gagarin y la nave Vostok 1</p>
+    <div class="social-icons">
+      <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
